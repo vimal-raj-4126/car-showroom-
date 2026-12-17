@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Sales | Elite Motors</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2, h3 {
+            color: #d4af37;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #d4af37;
+            color: #111;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .form-box, .table-box, .report-box {
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: #080808;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #d4af37;
+        }
+
+        .add-btn, .clear-btn {
+            padding: 12px 22px;
+            background: #d4af37;
+            color: #111;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-btn:hover, .clear-btn:hover {
+            background: white;
+        }
+
+        /* Summary Cards */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: #1c1c1c;
+            border: 1px solid #444;
+            border-left: 4px solid #d4af37;
+            padding: 25px;
+            border-radius: 9px;
+        }
+
+        .summary-card p {
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        /* Year Filter */
+
+        .year-filter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .year-filter select {
+            width: 160px;
+        }
+
+        /* Charts */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-card {
+            background: #1c1c1c;
+            padding: 25px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+        }
+
+        /* Monthly Report */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            color: #d4af37;
+            background: #252525;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .amount {
+            color: #86efac;
+            font-weight: bold;
+        }
+
+        .count {
+            color: #d4af37;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .filter-box {
+            background: #111;
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filter-box h3 {
+            margin-bottom: 15px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .delete-btn {
+            padding: 9px 15px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #991b1b;
+        }
+
+        .flash-message {
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background: #183b25;
+            color: #86efac;
+        }
+
+        .flash-error {
+            background: #4a1717;
+            color: #fca5a5;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #ff9800;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 35px;
+            color: #aaa;
+            background: #111;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 800px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .form-box, .table-box, .report-box {
+                padding: 17px;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+
+            .year-filter select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>Manage Sales</h1>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {% if category == 'error' %}flash-error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Summary Cards -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+            <p>Total Sales Count</p>
+            <h2>{{ total_sales }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Revenue</p>
+            <h2>₹ {{ "%.2f"|format(total_revenue) }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Monthly Sales Report -->
+
+    <div class="report-box">
+
+        <h2>Monthly Sales Report</h2>
+
+        <!-- Year Filter -->
+
+        <form method="GET" action="{{ url_for('manage_sales') }}" class="year-filter">
+
+            <label for="year" style="margin:0;">Select Year:</label>
+
+            <select name="year" id="year" onchange="this.form.submit()">
+
+                {% for year in years %}
+
+                    <option value="{{ year }}"
+                        {% if year == selected_year %}selected{% endif %}>
+                        {{ year }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+        <!-- Charts -->
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+
+                <h3>Monthly Revenue</h3>
+
+                <div class="chart-container">
+
+                    <canvas id="revenueChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>Monthly Sales Growth</h3>
+
+                <div class="chart-container">
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Monthly Report Table -->
+
+        <h2>Monthly Details - {{ selected_year }}</h2>
+
+        {% if monthly_report %}
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Sales Count</th>
+                            <th>Total Revenue</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in monthly_report %}
+
+                            <tr>
+                                <td>{{ item.month }}</td>
+                                <td>{{ item.sales_count }}</td>
+                                <td class="amount">
+                                    ₹ {{ "%.2f"|format(item.revenue) }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="no-data">
+                No Monthly Sales Data Available
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Add Sale Form -->
+
+    <div class="form-box">
+
+        <h2>Add New Sale</h2>
+
+        <form method="POST" action="{{ url_for('manage_sales') }}">
+
+            <div class="form-group">
+
+                <label>Car Name</label>
+
+                <input
+                    type="text"
+                    name="car_name"
+                    placeholder="Enter car name"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Sale Amount (₹)</label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    placeholder="Enter sale amount"
+                    min="0.01"
+                    step="0.01"
+                    required>
+
+            </div>
+
+            <button type="submit" class="add-btn">
+                Add Sale
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Sales History -->
+
+    <div class="table-box">
+
+        <h2>Sales History</h2>
+
+        <!-- Search and Filter -->
+
+        <div class="filter-box">
+
+            <h3>Search & Filter Sales</h3>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="carSearch"
+                    placeholder="Search Car Name">
+
+                <input
+                    type="number"
+                    id="minAmount"
+                    placeholder="Minimum Amount (₹)"
+                    min="0"
+                    step="0.01">
+
+                <input
+                    type="number"
+                    id="maxAmount"
+                    placeholder="Maximum Amount (₹)"
+                    min="0"
+                    step="0.01">
+
+                <button type="button" class="clear-btn" onclick="clearFilters()">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <p class="count" id="salesCount"></p>
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="salesTable">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Car Name</th>
+                        <th>Sale Amount</th>
+                        <th>Sale Date</th>
+                        <th>Delete</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for sale in sales %}
+
+                    <tr class="sale-row">
+
+                        <td>{{ sale.id }}</td>
+
+                        <td class="car-name">
+                            {{ sale.car_name }}
+                        </td>
+
+                        <td class="amount sale-amount">
+                            ₹ {{ "%.2f"|format(sale.amount) }}
+                        </td>
+
+                        <td>
+                            {{ sale.sale_date if sale.sale_date else "Old Record - Date Not Available" }}
+                        </td>
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_sale', sale_id=sale.id) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this sale?');">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No Sales Available
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="no-results" id="noResults">
+                No Matching Sales Found
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Charts and Search JavaScript -->
+
+<script>
+
+    // Monthly Chart Data From Flask
+
+    const chartLabels = {{ chart_labels | tojson }};
+    const revenueData = {{ chart_revenue | tojson }};
+    const salesData = {{ chart_sales | tojson }};
+
+    // Revenue Bar Chart
+
+    const revenueCanvas = document.getElementById("revenueChart");
+
+    new Chart(revenueCanvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: chartLabels,
+
+            datasets: [{
+
+                label: "Monthly Revenue (₹)",
+
+                data: revenueData,
+
+                backgroundColor: "rgba(212, 175, 55, 0.75)",
+
+                borderColor: "#d4af37",
+
+                borderWidth: 1,
+
+                borderRadius: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "#fff"
+                    }
+                }
+
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: "#ddd"
+                    },
+                    grid: {
+                        color: "#333"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#ddd"
+                    },
+                    grid: {
+                        color: "#333"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // Sales Growth Line Chart
+
+    const salesCanvas = document.getElementById("salesChart");
+
+    new Chart(salesCanvas, {
+
+        type: "line",
+
+        data: {
+
+            labels: chartLabels,
+
+            datasets: [{
+
+                label: "Number of Sales",
+
+                data: salesData,
+
+                borderColor: "#d4af37",
+
+                backgroundColor: "rgba(212, 175, 55, 0.15)",
+
+                pointBackgroundColor: "#d4af37",
+
+                pointRadius: 5,
+
+                tension: 0.35,
+
+                fill: true
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "#fff"
+                    }
+                }
+
+            },
+
+            scales: {
+
+                x: {
+                    ticks: {
+                        color: "#ddd"
+                    },
+                    grid: {
+                        color: "#333"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#ddd",
+                        precision: 0
+                    },
+                    grid: {
+                        color: "#333"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // Search and Filter
+
+    const carSearch = document.getElementById("carSearch");
+    const minAmount = document.getElementById("minAmount");
+    const maxAmount = document.getElementById("maxAmount");
+
+    const saleRows = document.querySelectorAll(".sale-row");
+
+    const salesCount = document.getElementById("salesCount");
+    const noResults = document.getElementById("noResults");
+
+    const totalSales = saleRows.length;
+
+    function filterSales() {
+
+        const carValue = carSearch.value.toLowerCase().trim();
+
+        const minValue = minAmount.value === ""
+            ? null
+            : Number(minAmount.value);
+
+        const maxValue = maxAmount.value === ""
+            ? null
+            : Number(maxAmount.value);
+
+        let visibleCount = 0;
+
+        saleRows.forEach(row => {
+
+            const carName = row.querySelector(".car-name")
+                .textContent.toLowerCase().trim();
+
+            const amountText = row.querySelector(".sale-amount")
+                .textContent.replace(/[₹,\s]/g, "");
+
+            const amount = Number(amountText);
+
+            const carMatch = carName.includes(carValue);
+
+            const minMatch = minValue === null || amount >= minValue;
+
+            const maxMatch = maxValue === null || amount <= maxValue;
+
+            if (carMatch && minMatch && maxMatch) {
+
+                row.style.display = "";
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+        salesCount.textContent =
+            `Showing ${visibleCount} of ${totalSales} sales`;
+
+        noResults.style.display =
+            visibleCount === 0 && totalSales > 0 ? "block" : "none";
+
+    }
+
+    function clearFilters() {
+
+        carSearch.value = "";
+        minAmount.value = "";
+        maxAmount.value = "";
+
+        filterSales();
+
+    }
+
+    carSearch.addEventListener("input", filterSales);
+    minAmount.addEventListener("input", filterSales);
+    maxAmount.addEventListener("input", filterSales);
+
+    filterSales();
+
+</script>
+
+</body>
+</html>

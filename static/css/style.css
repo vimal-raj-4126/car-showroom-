@@ -1,0 +1,218 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #111;
+}
+
+.navbar h2 {
+    letter-spacing: 2px;
+}
+
+span {
+    color: #d4af37;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+.navbar ul a:hover {
+    color: #d4af37;
+}
+
+.nav-btn, .main-btn {
+    background: #d4af37;
+    color: black;
+    padding: 12px 22px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background: linear-gradient(90deg, #000 10%, transparent),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    color: #d4af37;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.cars {
+    text-align: center;
+    padding: 75px 7%;
+}
+
+.cars h2, .about h2, .contact h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.car-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.car-card {
+    background: #171717;
+    padding: 15px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.car-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.car-card h3 {
+    margin: 18px 0 10px;
+}
+
+.car-card p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.car-card h4 {
+    color: #d4af37;
+    margin-bottom: 18px;
+}
+
+.car-card button {
+    background: #d4af37;
+    border: none;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.about, .contact {
+    text-align: center;
+    padding: 65px 20px;
+    background: #111;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .car-container {
+        grid-template-columns: 1fr;
+    }
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #111;
+}
+
+.navbar h2 {
+    color: white;
+    letter-spacing: 2px;
+}
+
+.navbar h2 span {
+    color: #d4af37;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+
+.explore-btn {
+    background: #d4af37;
+    color: black;
+    padding: 13px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}

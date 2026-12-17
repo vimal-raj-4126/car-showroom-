@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Car | Elite Motors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b0b;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .edit-container {
+            width: 100%;
+            max-width: 500px;
+            background: #171717;
+            padding: 35px;
+            border: 1px solid #b9974b;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(185, 151, 75, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            background: #252525;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #d4af37;
+        }
+
+        select option {
+            background: #252525;
+            color: white;
+        }
+
+        .current-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #b9974b;
+            margin-bottom: 12px;
+        }
+
+        .no-image {
+            background: #252525;
+            color: #aaa;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .help-text {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button,
+        .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn {
+            background: #d4af37;
+            color: #111;
+            border: none;
+        }
+
+        .update-btn:hover {
+            background: #f0cc59;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        .cancel-btn:hover {
+            background: #d4af37;
+            color: #111;
+        }
+
+        @media (max-width: 480px) {
+            .edit-container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="edit-container">
+
+        <h1>Edit Car Details</h1>
+
+        <p class="subtitle">
+            Update your car information
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="name">Car Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ car.name }}"
+                    placeholder="Enter car name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="price">Car Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    value="{{ car.price }}"
+                    placeholder="Enter car price"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="status">Car Status</label>
+
+                <select id="status" name="status" required>
+
+                    <option
+                        value="Available"
+                        {% if car.status == 'Available' %}selected{% endif %}
+                    >
+                        Available
+                    </option>
+
+                    <option
+                        value="Sold"
+                        {% if car.status == 'Sold' %}selected{% endif %}
+                    >
+                        Sold
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Current Car Image</label>
+
+                {% if car.image %}
+                    <img
+                        src="{{ url_for('static', filename=car.image) }}"
+                        alt="{{ car.name }}"
+                        class="current-image"
+                    >
+                {% else %}
+                    <div class="no-image">
+                        No Image Available
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="image">Change Car Image</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                >
+
+                <p class="help-text">
+                    Optional: Select a new image to replace the current image.
+                </p>
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="update-btn">
+                    Update Car
+                </button>
+
+                <a href="{{ url_for('manage_cars') }}" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

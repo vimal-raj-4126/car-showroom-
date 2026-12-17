@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Motors | Luxury Cars</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+
+    <h2>ELITE <span>MOTORS</span></h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/cars">Cars</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/login">Admin</a>
+    </div>
+
+    <a href="/cars" class="explore-btn">Explore Cars</a>
+
+</nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">EXPERIENCE TRUE LUXURY</p>
+            <h1>Drive Your <span>Dream</span></h1>
+            <p>Discover premium cars with exceptional performance,
+            elegance and comfort.</p>
+            <a href="#cars" class="main-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <section class="cars" id="cars">
+        <p class="tagline">OUR COLLECTION</p>
+        <h2>Featured <span>Luxury Cars</span></h2>
+
+        <div class="car-container">
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" alt="BMW">
+                <h3>BMW 5 Series</h3>
+                <p>Luxury • Automatic • Petrol</p>
+                <h4>₹75,00,000</h4>
+                <button>View Details</button>
+            </div>
+
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800" alt="Mercedes">
+                <h3>Mercedes-Benz</h3>
+                <p>Premium • Automatic • Petrol</p>
+                <h4>₹85,00,000</h4>
+                <button>View Details</button>
+            </div>
+
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Porsche">
+                <h3>Porsche 911</h3>
+                <p>Sports • Automatic • Petrol</p>
+                <h4>₹2,00,00,000</h4>
+                <button>View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About <span>Elite Motors</span></h2>
+        <p>Your destination for premium automobiles and exceptional service.</p>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Find your dream car with Elite Motors.</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Elite Motors. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

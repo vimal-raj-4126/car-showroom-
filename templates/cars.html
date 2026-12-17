@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cars Collection | Elite Motors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #111;
+            border-bottom: 1px solid #b89545;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Heading */
+
+        .heading {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .heading h1 {
+            color: #d4af37;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .heading p {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        /* Car Cards */
+
+        .car-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+            padding: 30px 7% 70px;
+        }
+
+        .car-card {
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.12);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h2 {
+            color: #d4af37;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .car-info p {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .price {
+            color: white !important;
+            font-size: 19px !important;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Details Button */
+
+        .details-btn {
+            display: inline-block;
+            background: #d4af37;
+            color: black;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .details-btn:hover {
+            background: white;
+            transform: scale(1.03);
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #111;
+            color: #aaa;
+            border-top: 1px solid #333;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .car-container {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+            ELITE MOTORS
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/cars">Cars</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/login">Admin</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Page Heading -->
+
+    <section class="heading">
+
+        <h1>Our Luxury Collection</h1>
+
+        <p>
+            Explore the finest collection of luxury and premium cars.
+        </p>
+
+    </section>
+
+
+    <!-- Cars Collection -->
+
+    <section class="car-container">
+
+
+        <!-- BMW -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
+                alt="BMW 5 Series">
+
+            <div class="car-info">
+
+                <h2>BMW 5 Series</h2>
+
+                <p class="price">₹75,00,000</p>
+
+                <p>Fuel: Petrol | Transmission: Automatic</p>
+
+                <p>Luxury sedan with premium comfort.</p>
+
+                <a href="/car-details/1" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mercedes -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"
+                alt="Mercedes Benz">
+
+            <div class="car-info">
+
+                <h2>Mercedes-Benz</h2>
+
+                <p class="price">₹85,00,000</p>
+
+                <p>Fuel: Petrol | Transmission: Automatic</p>
+
+                <p>Elegant design with advanced technology.</p>
+
+                <a href="/car-details/2" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Porsche -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+                alt="Porsche 911">
+
+            <div class="car-info">
+
+                <h2>Porsche 911</h2>
+
+                <p class="price">₹2,00,00,000</p>
+
+                <p>Fuel: Petrol | Transmission: Automatic</p>
+
+                <p>Powerful performance and sporty design.</p>
+
+                <a href="/car-details/3" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Audi -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"
+                alt="Audi A6">
+
+            <div class="car-info">
+
+                <h2>Audi A6</h2>
+
+                <p class="price">₹70,00,000</p>
+
+                <p>Fuel: Petrol | Transmission: Automatic</p>
+
+                <p>Modern luxury with excellent comfort.</p>
+
+                <a href="/car-details/4" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Range Rover -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800"
+                alt="Range Rover">
+
+            <div class="car-info">
+
+                <h2>Range Rover</h2>
+
+                <p class="price">₹1,50,00,000</p>
+
+                <p>Fuel: Diesel | Transmission: Automatic</p>
+
+                <p>Premium SUV with powerful performance.</p>
+
+                <a href="/car-details/5" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Lamborghini -->
+
+        <div class="car-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=800"
+                alt="Lamborghini">
+
+            <div class="car-info">
+
+                <h2>Lamborghini</h2>
+
+                <p class="price">₹4,00,00,000</p>
+
+                <p>Fuel: Petrol | Transmission: Automatic</p>
+
+                <p>Supercar with stunning performance.</p>
+
+                <a href="/car-details/6" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 Elite Motors. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Elite Motors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <nav class="admin-navbar">
+        <h2>ELITE <span>MOTORS</span></h2>
+
+        <div>
+            <span>Welcome, {{ session['admin'] }}</span>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Showroom Management Overview</p>
+
+        <div class="dashboard-cards">
+
+            <div class="stat-card">
+                <h3>Total Cars</h3>
+                <h1>{{ total_cars }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Cars</h3>
+                <h1>{{ available_cars }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Customers</h3>
+                <h1>{{ total_customers }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <h1>{{ total_bookings }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Sales</h3>
+                <h1>{{ total_sales }}</h1>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <h1>₹{{ "{:,.2f}".format(total_revenue) }}</h1>
+            </div>
+
+        </div>
+
+        <section class="management">
+
+            <h2>Management Sections</h2>
+
+            <div class="management-links">
+
+                <a href="{{ url_for('manage_cars') }}"
+                   style="color:white;text-decoration:none;">
+                    <div>
+                        🚗 Car Management
+                        <p>Manage Your Cars</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('manage_customers') }}"
+                   style="color:white;text-decoration:none;">
+                    <div>
+                        👥 Customer Management
+                        <p>Manage Your Customers</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('manage_bookings') }}"
+                   style="color:white;text-decoration:none;">
+                    <div>
+                        📅 Booking Management
+                        <p>Manage Your Bookings</p>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('manage_sales') }}"
+                   style="color:white;text-decoration:none;">
+                    <div>
+                        💰 Sales Management
+                        <p>Manage Your Sales</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

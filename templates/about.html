@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Elite Motors</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #111;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero */
+
+        .hero {
+            height: 350px;
+            background:
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
+                center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 17px;
+        }
+
+        /* About Section */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+            padding: 80px 8%;
+        }
+
+        .about img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .about-content h2 {
+            color: #d4af37;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #bbb;
+            line-height: 1.9;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        /* Why Choose Us */
+
+        .why {
+            padding: 65px 7%;
+            background: #111;
+            text-align: center;
+        }
+
+        .why h2 {
+            color: #d4af37;
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .why-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .why-card {
+            background: #191919;
+            padding: 35px 20px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-7px);
+        }
+
+        .why-card h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .why-card p {
+            color: #aaa;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Services */
+
+        .services {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            color: #d4af37;
+            font-size: 35px;
+            margin-bottom: 35px;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            padding: 25px;
+            background: #151515;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .service-item h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            background: #111;
+            padding: 25px;
+            color: #aaa;
+            border-top: 1px solid #333;
+        }
+
+        @media(max-width: 750px) {
+
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                padding: 45px 7%;
+            }
+
+            .about img {
+                height: 260px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">ELITE MOTORS</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/cars">Cars</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/login">Admin</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <div>
+            <h1>About Elite Motors</h1>
+            <p>Where Luxury Meets Performance</p>
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section class="about">
+
+    
+        <img
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000"
+            alt="Luxury Car">
+
+        <div class="about-content">
+
+            <h2>Welcome To Elite Motors</h2>
+
+            <p>
+                Elite Motors is dedicated to bringing you an exceptional
+                luxury car buying experience. We offer a carefully selected
+                collection of premium vehicles.
+            </p>
+
+            <p>
+                Our goal is to make every customer's journey special,
+                providing quality vehicles, transparent information
+                and professional customer support.
+            </p>
+
+            <p>
+                From elegant luxury sedans to powerful sports cars,
+                discover a collection that matches your lifestyle.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+
+    <section class="why">
+
+        <h2>Why Choose Us?</h2>
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <h3>Premium Cars</h3>
+                <p>Explore a selected collection of luxury and premium vehicles.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Trusted Service</h3>
+                <p>Get professional assistance throughout your car buying journey.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Best Experience</h3>
+                <p>Enjoy a smooth and comfortable showroom experience.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Customer Support</h3>
+                <p>Our team is ready to help with your questions and enquiries.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+
+    <section class="services">
+
+        <h2>Our Services</h2>
+
+        <div class="service-list">
+
+            <div class="service-item">
+                <h3>Car Sales</h3>
+                <p>Find your dream luxury car from our collection.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>Test Drive</h3>
+                <p>Experience your favourite car before making a decision.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>Car Booking</h3>
+                <p>Submit your booking request for your selected vehicle.</p>
+            </div>
+
+            <div class="service-item">
+                <h3>Customer Assistance</h3>
+                <p>Get support and information from our showroom team.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 Elite Motors. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

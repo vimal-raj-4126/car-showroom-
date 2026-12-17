@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Management | Elite Motors</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <style>
+        .manage-container {
+            padding: 40px 6%;
+        }
+
+        .manage-container h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .manage-subtitle {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .add-car-form,
+        .table-container,
+        .filter-container {
+            background: #191919;
+            border: 1px solid #383838;
+            padding: 28px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+        }
+
+        .add-car-form h2,
+        .table-container h2,
+        .filter-container h2 {
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            background: #090909;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .add-btn {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #d4af37;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #f0ce55;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .filter-group label {
+            display: block;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width: 100%;
+            padding: 13px;
+            background: #090909;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .clear-btn {
+            margin-top: 15px;
+            padding: 13px 20px;
+            background: #444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: #666;
+        }
+
+        .result-count {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #383838;
+        }
+
+        th {
+            color: #d4af37;
+        }
+
+        td {
+            color: #ddd;
+        }
+
+        .status {
+            color: #d4af37;
+        }
+
+        .car-image {
+            width: 95px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #555;
+        }
+
+        .no-image {
+            width: 95px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #292929;
+            color: #aaa;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .delete-btn {
+            background: #a52a2a;
+            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #d00000;
+        }
+
+        .message {
+            background: #244d30;
+            color: white;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .no-result {
+            text-align: center;
+            color: #aaa;
+            padding: 20px;
+            display: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #d4af37;
+            color: #111;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #f0cc59;
+        }
+
+        .action-buttons .delete-form {
+            margin: 0;
+        }
+
+        @media(max-width: 900px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            .form-grid,
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .manage-container {
+                padding: 25px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="admin-navbar">
+        <h2>ELITE <span>MOTORS</span></h2>
+
+        <div>
+            <span>Welcome, {{ session['admin'] }}</span>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="manage-container">
+
+        <h1>Car Management</h1>
+
+        <p class="manage-subtitle">
+            Add and manage your showroom cars.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Add Car Form -->
+        <section class="add-car-form">
+
+            <h2>Add New Car</h2>
+
+            <!-- Important: multipart/form-data for image upload -->
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Car Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter car name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Price (₹)</label>
+                        <input
+                            type="number"
+                            name="price"
+                            placeholder="Enter price"
+                            min="1"
+                            step="0.01"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Status</label>
+                        <select name="status" required>
+                            <option value="Available">Available</option>
+                            <option value="Sold">Sold</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Car Image</label>
+                        <input
+                            type="file"
+                            name="image"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Car
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="filter-container">
+
+            <h2>Search & Filter Cars</h2>
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+                    <label>Search Car Name</label>
+                    <input
+                        type="text"
+                        id="searchCar"
+                        placeholder="Search car name...">
+                </div>
+
+                <div class="filter-group">
+                    <label>Minimum Price</label>
+                    <input
+                        type="number"
+                        id="minPrice"
+                        placeholder="Min price">
+                </div>
+
+                <div class="filter-group">
+                    <label>Maximum Price</label>
+                    <input
+                        type="number"
+                        id="maxPrice"
+                        placeholder="Max price">
+                </div>
+
+                <div class="filter-group">
+                    <label>Car Status</label>
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="sold">Sold</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button" class="clear-btn"
+                    onclick="clearFilters()">
+                Clear Filters
+            </button>
+
+        </section>
+
+        <!-- All Cars Table -->
+        <section class="table-container">
+
+            <h2>All Cars</h2>
+
+            <p class="result-count" id="resultCount"></p>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Car Name</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="carTable">
+
+                    {% for car in cars %}
+
+                    <tr class="car-row"
+                        data-name="{{ car.name|lower }}"
+                        data-price="{{ car.price }}"
+                        data-status="{{ car.status|lower }}">
+
+                        <td>{{ car.id }}</td>
+
+                        <td>
+                            {% if car.image %}
+                                <img
+                                    src="{{ url_for('static', filename=car.image) }}"
+                                    alt="{{ car.name }}"
+                                    class="car-image">
+                            {% else %}
+                                <div class="no-image">
+                                    No Image
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ car.name }}</td>
+
+                        <td>
+                            ₹{{ "{:,.0f}".format(car.price) }}
+                        </td>
+
+                        <td class="status">
+                            {{ car.status }}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="{{ url_for('edit_car', car_id=car.id) }}"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="{{ url_for('delete_car', car_id=car.id) }}"
+                                      method="POST"
+                                      class="delete-form"
+                                      onsubmit="return confirm('Are you sure you want to delete this car?')">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr id="emptyCars">
+                        <td colspan="6">
+                            No cars available. Add your first car!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr id="noResult" class="no-result">
+                        <td colspan="6">
+                            No matching cars found!
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script>
+
+        const searchCar = document.getElementById("searchCar");
+        const minPrice = document.getElementById("minPrice");
+        const maxPrice = document.getElementById("maxPrice");
+        const statusFilter = document.getElementById("statusFilter");
+
+        const carRows = document.querySelectorAll(".car-row");
+        const noResult = document.getElementById("noResult");
+        const resultCount = document.getElementById("resultCount");
+
+        function filterCars() {
+
+            let searchValue = searchCar.value.toLowerCase().trim();
+
+            let minValue = minPrice.value === ""
+                ? 0
+                : Number(minPrice.value);
+
+            let maxValue = maxPrice.value === ""
+                ? Infinity
+                : Number(maxPrice.value);
+
+            let selectedStatus = statusFilter.value;
+
+            let visibleCount = 0;
+
+            carRows.forEach(function(row) {
+
+                let name = row.dataset.name;
+                let price = Number(row.dataset.price);
+                let status = row.dataset.status;
+
+                let matchesName = name.includes(searchValue);
+                let matchesMin = price >= minValue;
+                let matchesMax = price <= maxValue;
+
+                let matchesStatus =
+                    selectedStatus === "all" ||
+                    status === selectedStatus;
+
+                if (
+                    matchesName &&
+                    matchesMin &&
+                    matchesMax &&
+                    matchesStatus
+                ) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+
+            });
+
+            noResult.style.display =
+                visibleCount === 0 ? "table-row" : "none";
+
+            resultCount.textContent =
+                "Showing " + visibleCount + " of " + carRows.length + " cars";
+
+        }
+
+        function clearFilters() {
+
+            searchCar.value = "";
+            minPrice.value = "";
+            maxPrice.value = "";
+            statusFilter.value = "all";
+
+            filterCars();
+
+        }
+
+        searchCar.addEventListener("input", filterCars);
+        minPrice.addEventListener("input", filterCars);
+        maxPrice.addEventListener("input", filterCars);
+        statusFilter.addEventListener("change", filterCars);
+
+        filterCars();
+
+    </script>
+
+</body>
+</html>
