@@ -4,40 +4,400 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Login | Elite Motors</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/admin.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080808;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Main Container */
+
+        .login-page {
+            width: 100%;
+            max-width: 850px;
+            min-height: 450px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #111;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+            animation: pageEnter 0.8s ease;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Left Car Image */
+
+        .car-side {
+            position: relative;
+            min-height: 450px;
+            overflow: hidden;
+
+            background-image:
+                linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.8),
+                    rgba(0, 0, 0, 0.05)
+                ),
+                url("https://images.unsplash.com/photo-1647200527435-cc6b0e91e120?auto=format&fit=crop&w=1000&q=85");
+
+            background-size: cover;
+            background-position: center;
+            animation: imageZoom 1.2s ease;
+        }
+
+        @keyframes imageZoom {
+            from {
+                transform: scale(1.08);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .car-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 25px;
+            animation: captionEnter 1s ease 0.3s both;
+        }
+
+        @keyframes captionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .car-caption h2 {
+            color: #d4af37;
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .car-caption p {
+            color: white;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* Right Login Section */
+
+        .login-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 25px;
+            background: #111;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 300px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            animation: formEnter 0.9s ease 0.2s both;
+        }
+
+        @keyframes formEnter {
+            from {
+                opacity: 0;
+                transform: translateX(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Heading */
+
+        .login-container h1 {
+            color: white;
+            font-size: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .login-container h1 span {
+            color: #d4af37;
+        }
+
+        .login-container > p {
+            color: #d4af37;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        /* Error Message */
+
+        .error {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff7777;
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 12px;
+            animation: errorShake 0.4s ease;
+        }
+
+        @keyframes errorShake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* Form */
+
+        .login-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container label {
+            color: #d4af37;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 16px;
+            background: #1c1c1c;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .login-container input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+            transform: scale(1.02);
+        }
+
+        .login-container input::placeholder {
+            color: #777;
+        }
+
+        /* Login Button */
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background: #d4af37;
+            color: #080808;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .login-container button:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .login-container button:active {
+            transform: scale(0.97);
+        }
+
+        /* Back Home */
+
+        .login-container a {
+            display: block;
+            width: fit-content;
+            margin: 20px auto 0;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .login-container a:hover {
+            color: #d4af37;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .login-page {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+            }
+
+            .car-side {
+                min-height: 200px;
+                background-position: center;
+            }
+
+            .car-caption {
+                bottom: 18px;
+                left: 20px;
+            }
+
+            .car-caption h2 {
+                font-size: 21px;
+            }
+
+            .login-side {
+                padding: 30px 22px;
+            }
+        }
+
+        /* Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <div class="login-container">
+    <div class="login-page">
 
-        <h1>ELITE <span>MOTORS</span></h1>
-        <p>ADMIN LOGIN</p>
+        <!-- Left Side: Rolls-Royce -->
 
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="error">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        <div class="car-side">
 
-        <form method="POST">
+            <div class="car-caption">
 
-            <label>Username</label>
-            <input type="text" name="username"
-                   placeholder="Enter username" required>
+                <h2>ROLLS-ROYCE</h2>
 
-            <label>Password</label>
-            <input type="password" name="password"
-                   placeholder="Enter password" required>
+                <p>THE ART OF LUXURY</p>
 
-            <button type="submit">LOGIN</button>
+            </div>
 
-        </form>
+        </div>
 
-        <a href="/">Back to Home</a>
+
+        <!-- Right Side: Admin Login -->
+
+        <div class="login-side">
+
+            <div class="login-container">
+
+                <h1>ELITE <span>MOTORS</span></h1>
+
+                <p>ADMIN LOGIN</p>
+
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="error">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+
+                <form method="POST">
+
+                    <label>Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+
+                    <button type="submit">LOGIN</button>
+
+                </form>
+
+
+                <a href="/">Back to Home</a>
+
+            </div>
+
+        </div>
 
     </div>
 

@@ -5,80 +5,818 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elite Motors | Luxury Cars</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --light-gold: #f5d878;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212,175,55,0.25);
+            animation: navbarDown 0.8s ease;
+        }
+
+        .navbar h2 {
+            letter-spacing: 2px;
+        }
+
+        .navbar h2 span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .explore-btn,
+        .main-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: var(--gold);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover,
+        .main-btn:hover {
+            background: var(--light-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(212,175,55,0.4);
+        }
+
+        /* HERO VIDEO BACKGROUND */
+
+        .hero {
+            min-height: 90vh;
+            height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            overflow: hidden;
+            isolation: isolate;
+            background: #050505;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            display: block;
+            background: #050505;
+        }
+
+        /* DARK OVERLAY */
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.88) 0%,
+                    rgba(0,0,0,0.65) 27%,
+                    rgba(0,0,0,0.18) 65%,
+                    rgba(0,0,0,0.15) 100%
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(0,0,0,0.65),
+                    transparent 55%
+                );
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+            animation: heroReveal 1.2s ease forwards;
+        }
+
+        .tagline {
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 76px);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        /* SINGLE LINE HEADING + ANIMATION */
+
+        .animated-heading {
+            display: block;
+            white-space: nowrap;
+            font-size: clamp(28px, 5vw, 65px);
+            line-height: 1.3;
+            animation: headingReveal 1.2s ease-out forwards;
+        }
+
+        .animated-heading span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            color: #eeeeee;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            font-size: 16px;
+            max-width: 500px;
+        }
+
+        .video-label {
+            position: absolute;
+            right: 25px;
+            bottom: 22px;
+            z-index: 3;
+            color: var(--gold);
+            background: rgba(0,0,0,0.65);
+            border: 1px solid rgba(212,175,55,0.4);
+            padding: 10px 15px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* CARS SECTION */
+
+        .cars {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .cars h2 {
+            font-size: 38px;
+            margin-bottom: 55px;
+        }
+
+        .cars h2 span,
+        .about h2 span {
+            color: var(--gold);
+        }
+
+        .car-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .car-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            overflow: hidden;
+            padding-bottom: 25px;
+            transition: 0.4s ease;
+        }
+
+        .car-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(212,175,55,0.15);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .car-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .car-card h3 {
+            margin: 22px 10px 10px;
+            font-size: 22px;
+        }
+
+        .car-card p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .car-card h4 {
+            color: var(--gold);
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .car-card button {
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .car-card button:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 90px 20px;
+            text-align: center;
+            background: #111;
+            border-top: 1px solid #292929;
+            border-bottom: 1px solid #292929;
+        }
+
+        .about h2,
+        .contact h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p,
+        .contact p {
+            color: #bbb;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #000;
+            color: #999;
+            border-top: 1px solid #292929;
+        }
+
+        /* SCROLL REVEAL */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.8s ease,
+                        transform 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes headingReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes navbarDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .car-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 75vh;
+                height: 75vh;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .explore-btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: 75vh;
+                height: 75vh;
+                padding: 50px 7%;
+            }
+
+            .hero h1 {
+                font-size: clamp(32px, 9vw, 45px);
+            }
+
+            .animated-heading {
+                font-size: clamp(24px, 6.5vw, 38px);
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-video {
+                object-position: center;
+            }
+
+            .car-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cars h2 {
+                font-size: 30px;
+            }
+
+            .video-label {
+                right: 10px;
+                bottom: 10px;
+                font-size: 9px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<nav class="navbar">
+    <!-- NAVBAR -->
 
-    <h2>ELITE <span>MOTORS</span></h2>
+    <nav class="navbar">
+        <h2>ELITE <span>MOTORS</span></h2>
 
-    <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/cars">Cars</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-        <a href="/login">Admin</a>
-    </div>
-
-    <a href="/cars" class="explore-btn">Explore Cars</a>
-
-</nav>
-
-    <section class="hero">
-        <div class="hero-content">
-            <p class="tagline">EXPERIENCE TRUE LUXURY</p>
-            <h1>Drive Your <span>Dream</span></h1>
-            <p>Discover premium cars with exceptional performance,
-            elegance and comfort.</p>
-            <a href="#cars" class="main-btn">Explore Collection</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/cars">Cars</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/login">Admin</a>
         </div>
+
+        <a href="/cars" class="explore-btn">
+            Explore Cars
+        </a>
+    </nav>
+
+    <!-- HERO VIDEO BACKGROUND -->
+
+    <section class="hero" id="hero">
+
+        <video
+            class="hero-video"
+            id="heroVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="metadata">
+
+            <source
+                src="{{ url_for('static', filename='videos/drift.mp4') }}"
+                type="video/mp4">
+
+        </video>
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                EXPERIENCE TRUE LUXURY
+            </p>
+
+            <h1 class="animated-heading">
+                Drive Your <span>Dream</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover premium cars with exceptional performance,
+                elegance and comfort. Experience the ultimate
+                luxury driving collection.
+            </p>
+
+            <a href="#cars" class="main-btn">
+                Explore Collection
+            </a>
+
+        </div>
+
+        <div class="video-label" id="videoLabel">
+            ELITE MOTORS EXPERIENCE
+        </div>
+
     </section>
 
+    <!-- CARS SECTION -->
+
     <section class="cars" id="cars">
-        <p class="tagline">OUR COLLECTION</p>
-        <h2>Featured <span>Luxury Cars</span></h2>
+
+        <div class="reveal">
+            <p class="tagline">OUR COLLECTION</p>
+
+            <h2>
+                Featured <span>Luxury Cars</span>
+            </h2>
+        </div>
 
         <div class="car-container">
-            <div class="car-card">
-                <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" alt="BMW">
+
+            <div class="car-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
+                    alt="BMW">
+
                 <h3>BMW 5 Series</h3>
                 <p>Luxury • Automatic • Petrol</p>
                 <h4>₹75,00,000</h4>
                 <button>View Details</button>
             </div>
 
-            <div class="car-card">
-                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800" alt="Mercedes">
+            <div class="car-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"
+                    alt="Mercedes">
+
                 <h3>Mercedes-Benz</h3>
                 <p>Premium • Automatic • Petrol</p>
                 <h4>₹85,00,000</h4>
                 <button>View Details</button>
             </div>
 
-            <div class="car-card">
-                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Porsche">
+            <div class="car-card reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+                    alt="Porsche">
+
                 <h3>Porsche 911</h3>
                 <p>Sports • Automatic • Petrol</p>
                 <h4>₹2,00,00,000</h4>
                 <button>View Details</button>
             </div>
+
         </div>
     </section>
 
-    <section class="about" id="about">
-        <h2>About <span>Elite Motors</span></h2>
-        <p>Your destination for premium automobiles and exceptional service.</p>
+    <!-- ABOUT -->
+
+    <section class="about reveal" id="about">
+
+        <h2>
+            About <span>Elite Motors</span>
+        </h2>
+
+        <p>
+            Your destination for premium automobiles
+            and exceptional service.
+        </p>
+
     </section>
 
-    <section class="contact" id="contact">
+    <!-- CONTACT -->
+
+    <section class="contact reveal" id="contact">
+
         <h2>Contact Us</h2>
-        <p>Find your dream car with Elite Motors.</p>
+
+        <p>
+            Find your dream car with Elite Motors.
+        </p>
+
     </section>
+
+    <!-- FOOTER -->
 
     <footer>
-        <p>© 2026 Elite Motors. All Rights Reserved.</p>
+        <p>
+            © 2026 Elite Motors. All Rights Reserved.
+        </p>
     </footer>
+
+    <!-- SCROLL REVEAL + VIDEO -->
+
+    <script>
+
+        // SCROLL REVEAL
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        revealElements.forEach((element) => {
+            observer.observe(element);
+        });
+
+        // HERO VIDEO: LOAD, AUTOPLAY AND DIAGNOSTICS
+
+        const heroVideo = document.getElementById("heroVideo");
+        const videoLabel = document.getElementById("videoLabel");
+
+        if (heroVideo) {
+
+            heroVideo.muted = true;
+            heroVideo.defaultMuted = true;
+            heroVideo.loop = true;
+            heroVideo.playsInline = true;
+
+            heroVideo.addEventListener("loadstart", () => {
+                console.info(
+                    "Hero video request started:",
+                    heroVideo.currentSrc
+                );
+            });
+
+            heroVideo.addEventListener("loadedmetadata", () => {
+
+                console.info(
+                    "Hero video metadata loaded. Duration:",
+                    heroVideo.duration,
+                    "Video size:",
+                    heroVideo.videoWidth + "x" + heroVideo.videoHeight
+                );
+
+            });
+
+            heroVideo.addEventListener("loadeddata", () => {
+                console.info("Hero video first frame loaded.");
+            });
+
+            heroVideo.addEventListener("canplay", () => {
+
+                console.info("Hero video can play.");
+
+                videoLabel.textContent =
+                    "ELITE MOTORS EXPERIENCE";
+
+            });
+
+            heroVideo.addEventListener("playing", () => {
+
+                console.info("Hero video is playing.");
+
+                videoLabel.textContent =
+                    "ELITE MOTORS EXPERIENCE";
+
+            });
+
+            heroVideo.addEventListener("stalled", () => {
+                console.warn("Hero video loading stalled.");
+            });
+
+            heroVideo.addEventListener("waiting", () => {
+                console.warn("Hero video is waiting for data.");
+            });
+
+            heroVideo.addEventListener("error", () => {
+
+                const mediaError = heroVideo.error;
+
+                console.error(
+                    "Hero video failed to load or decode.",
+                    {
+                        source: heroVideo.currentSrc,
+                        code: mediaError ? mediaError.code : "unknown",
+                        message: mediaError
+                            ? mediaError.message
+                            : "No media error details"
+                    }
+                );
+
+                if (videoLabel) {
+
+                    videoLabel.textContent =
+                        "VIDEO ERROR - CHECK FILE, PATH OR CODEC";
+
+                }
+
+            });
+
+            // LOAD VIDEO
+
+            heroVideo.load();
+
+            // AUTOPLAY
+
+            const tryPlayHeroVideo = () => {
+
+                const playPromise = heroVideo.play();
+
+                if (
+                    playPromise &&
+                    typeof playPromise.then === "function"
+                ) {
+
+                    playPromise.then(() => {
+
+                        if (videoLabel) {
+                            videoLabel.textContent =
+                                "ELITE MOTORS EXPERIENCE";
+                        }
+
+                    }).catch((error) => {
+
+                        console.warn(
+                            "Hero video autoplay was blocked or failed:",
+                            error
+                        );
+
+                        if (videoLabel) {
+                            videoLabel.textContent =
+                                "CLICK OR TAP TO PLAY EXPERIENCE";
+                        }
+
+                    });
+
+                }
+
+            };
+
+            tryPlayHeroVideo();
+
+            // RETRY AFTER USER INTERACTION
+
+            const retryVideoOnInteraction = () => {
+
+                if (heroVideo.paused) {
+                    tryPlayHeroVideo();
+                }
+
+            };
+
+            document.addEventListener(
+                "pointerdown",
+                retryVideoOnInteraction,
+                { once: true }
+            );
+
+            document.addEventListener(
+                "keydown",
+                retryVideoOnInteraction,
+                { once: true }
+            );
+
+        } else {
+
+            console.error(
+                "Hero video element #heroVideo was not found."
+            );
+
+        }
+
+    </script>
 
 </body>
 </html>

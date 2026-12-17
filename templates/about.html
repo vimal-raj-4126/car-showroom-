@@ -14,13 +14,18 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: #080808;
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Navbar */
+        /* Navbar Animation */
 
         nav {
             display: flex;
@@ -29,6 +34,19 @@
             padding: 22px 7%;
             background: #111;
             border-bottom: 1px solid #d4af37;
+            animation: navReveal 1s ease forwards;
+        }
+
+        @keyframes navReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .logo {
@@ -36,6 +54,12 @@
             font-size: 25px;
             font-weight: bold;
             letter-spacing: 2px;
+            transition: 0.4s;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 15px #d4af37;
+            transform: scale(1.05);
         }
 
         nav a {
@@ -49,7 +73,7 @@
             color: #d4af37;
         }
 
-        /* Hero */
+        /* Hero Section Animation */
 
         .hero {
             height: 350px;
@@ -57,21 +81,62 @@
                 linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
                 url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
                 center/cover;
+
             display: flex;
             justify-content: center;
             align-items: center;
             text-align: center;
+
+            animation: heroZoom 1.5s ease forwards;
+        }
+
+        @keyframes heroZoom {
+            from {
+                opacity: 0.5;
+                background-size: 110%;
+            }
+
+            to {
+                opacity: 1;
+                background-size: 100%;
+            }
         }
 
         .hero h1 {
             font-size: 48px;
             color: #d4af37;
             margin-bottom: 15px;
+            animation: heroTitle 1s ease 0.3s both;
         }
 
         .hero p {
             color: #ddd;
             font-size: 17px;
+            animation: heroSubtitle 1s ease 0.7s both;
+        }
+
+        @keyframes heroTitle {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes heroSubtitle {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* About Section */
@@ -90,6 +155,12 @@
             object-fit: cover;
             border-radius: 12px;
             border: 1px solid #333;
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .about img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
         }
 
         .about-content h2 {
@@ -105,7 +176,34 @@
             font-size: 15px;
         }
 
-        /* Why Choose Us */
+        /* Scroll Reveal Animation */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .reveal.active,
+        .reveal-left.active,
+        .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Why Choose Us Section */
 
         .why {
             padding: 65px 7%;
@@ -113,10 +211,23 @@
             text-align: center;
         }
 
+        /* Why Heading Animation */
+
         .why h2 {
             color: #d4af37;
             font-size: 35px;
             margin-bottom: 40px;
+
+            opacity: 0;
+            transform: translateY(-35px);
+
+            transition: opacity 0.9s ease,
+                        transform 0.9s ease;
+        }
+
+        .why h2.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .why-container {
@@ -125,17 +236,32 @@
             gap: 25px;
         }
 
+        /* Why Cards Animation */
+
         .why-card {
             background: #191919;
             padding: 35px 20px;
             border: 1px solid #333;
             border-radius: 10px;
-            transition: 0.3s;
+
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+
+            transition: opacity 0.8s ease,
+                        transform 0.8s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
+        }
+
+        .why-card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
         }
 
         .why-card:hover {
             border-color: #d4af37;
-            transform: translateY(-7px);
+            transform: translateY(-7px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
         }
 
         .why-card h3 {
@@ -173,6 +299,16 @@
             background: #151515;
             border-radius: 8px;
             border: 1px solid #333;
+
+            transition: transform 0.4s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.12);
         }
 
         .service-item h3 {
@@ -195,6 +331,8 @@
             border-top: 1px solid #333;
         }
 
+        /* Responsive */
+
         @media(max-width: 750px) {
 
             nav {
@@ -204,6 +342,10 @@
 
             nav a {
                 margin: 8px;
+            }
+
+            .hero {
+                height: 300px;
             }
 
             .hero h1 {
@@ -217,6 +359,36 @@
 
             .about img {
                 height: 260px;
+            }
+
+            .about-content h2 {
+                font-size: 28px;
+            }
+
+            .why h2,
+            .services h2 {
+                font-size: 29px;
+            }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal,
+            .reveal-left,
+            .reveal-right,
+            .why h2,
+            .why-card {
+                opacity: 1 !important;
+                transform: none !important;
             }
         }
 
@@ -258,12 +430,12 @@
 
     <section class="about">
 
-    
         <img
+            class="reveal-left"
             src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1000"
             alt="Luxury Car">
 
-        <div class="about-content">
+        <div class="about-content reveal-right">
 
             <h2>Welcome To Elite Motors</h2>
 
@@ -326,26 +498,26 @@
 
     <section class="services">
 
-        <h2>Our Services</h2>
+        <h2 class="reveal">Our Services</h2>
 
         <div class="service-list">
 
-            <div class="service-item">
+            <div class="service-item reveal">
                 <h3>Car Sales</h3>
                 <p>Find your dream luxury car from our collection.</p>
             </div>
 
-            <div class="service-item">
+            <div class="service-item reveal">
                 <h3>Test Drive</h3>
                 <p>Experience your favourite car before making a decision.</p>
             </div>
 
-            <div class="service-item">
+            <div class="service-item reveal">
                 <h3>Car Booking</h3>
                 <p>Submit your booking request for your selected vehicle.</p>
             </div>
 
-            <div class="service-item">
+            <div class="service-item reveal">
                 <h3>Customer Assistance</h3>
                 <p>Get support and information from our showroom team.</p>
             </div>
@@ -362,6 +534,117 @@
         <p>© 2026 Elite Motors. All Rights Reserved.</p>
 
     </footer>
+
+
+    <!-- Scroll Animation JavaScript -->
+
+    <script>
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        /* General Scroll Animations */
+
+        const revealElements = document.querySelectorAll(
+            ".reveal, .reveal-left, .reveal-right, .service-item"
+        );
+
+        if (reduceMotion) {
+
+            revealElements.forEach(element => {
+                element.classList.add("active");
+            });
+
+        } else {
+
+            const observer = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            revealElements.forEach((element, index) => {
+
+                if (element.classList.contains("service-item")) {
+                    const serviceIndex = Array.from(
+                        element.parentElement.children
+                    ).indexOf(element);
+
+                    element.style.transitionDelay = `${serviceIndex * 0.15}s`;
+                }
+
+                observer.observe(element);
+
+            });
+
+        }
+
+
+        /* Why Choose Us Dedicated Animation */
+
+        const whyElements = document.querySelectorAll(
+            ".why h2, .why-card"
+        );
+
+        if (reduceMotion) {
+
+            whyElements.forEach(element => {
+                element.classList.add("active");
+            });
+
+        } else {
+
+            const whyObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            whyElements.forEach((element, index) => {
+
+                if (element.classList.contains("why-card")) {
+
+                    const cardIndex = Array.from(
+                        element.parentElement.children
+                    ).indexOf(element);
+
+                    element.style.transitionDelay =
+                        `${(cardIndex + 1) * 0.2}s`;
+
+                }
+
+                whyObserver.observe(element);
+
+            });
+
+        }
+
+    </script>
 
 </body>
 </html>
